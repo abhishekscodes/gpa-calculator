@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="F-4Efd2WuWmIKnOuU0QXW1RgxKBhMGZxRrz4N-F2Qg4" />
+    <meta name="description" content="GradeMate calculates semester GPA and CGPA for SIT CSE students, with grade scales for every batch.">
+    <title>GradeMate – GPA &amp; CGPA Calculator for SIT CSE</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Apply the saved theme before first paint to avoid a flash.
+        document.documentElement.classList.add('js');
+        try { var t = localStorage.getItem('gm-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { }
+    </script>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="gm-logo" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="6" fill="currentColor" />
+            <path d="M7 16.5V13M12 16.5V9.5M17 16.5V7" stroke-width="2" stroke-linecap="round" style="stroke:var(--accent-ink)" />
+        </symbol>
+    </svg>
+    <header class="nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#gm-logo" /></svg>GradeMate</a>
+            <nav id="navLinks" class="nav-links" aria-label="Main">
+                <a href="#calculator">Calculator</a>
+                <a href="#how">How it works</a>
+                <a href="https://github.com/abhishekscodes/gpa-calculator" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="btn primary nav-cta" href="#calculator">Calculate</a>
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme">
+                    <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                    <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                </button>
+                <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero wrap" id="top">
+            <div class="hero-copy">
+                <h1>Work out your GPA and CGPA in <span class="mark">seconds.</span></h1>
+                <p>Built for SIT CSE students. Pick your batch, grade each subject, and see your semester GPA. Then combine semesters into your CGPA.</p>
+                <div class="hero-cta">
+                    <a class="btn primary" href="#calculator">Start calculating</a>
+                    <a class="btn" href="#how">How it works</a>
+                </div>
+            </div>
+            <div class="chips" aria-hidden="true">
+                <div class="chip accent" style="--r:-7deg;top:8px;left:4%"><b>S</b><span>10 points</span></div>
+                <div class="chip" style="--r:5deg;top:0;left:54%"><b>A+</b><span>9 points</span></div>
+                <div class="chip" style="--r:-3deg;top:106px;left:30%"><b>B+</b><span>7 points</span></div>
+                <div class="chip" style="--r:8deg;top:122px;left:70%"><b>O</b><span>10 points</span></div>
+                <div class="chip" style="--r:4deg;top:212px;left:10%"><b>C</b><span>5 points</span></div>
+                <div class="chip" style="--r:-5deg;top:216px;left:55%"><b>A</b><span>8 points</span></div>
+            </div>
+        </section>
+
+        <section id="calculator" class="wrap calc">
+            <div class="panel">
+                <div class="panel-head">
+                    <h2>Semester <span class="ul">GPA</span></h2>
+                    <p>Choose your batch and semester, then grade each subject.</p>
+                </div>
+
+                <div class="controls">
+                    <div class="field">
+                        <label for="batchYear">Batch</label>
+                        <select id="batchYear" required>
+                            <option value="">Select your batch</option>
+                            <option value="junior">Juniors (2025-29 and above)</option>
+                            <option value="senior">Seniors (2024 and below)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="label">Honors student</span>
+                        <label class="switch-row" for="isHonors">
+                            <span>Adds Honors 1 and 2 to Sem 5 and 6</span>
+                            <span class="switch"><input type="checkbox" id="isHonors"><span class="slider"></span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <span class="label">Semester</span>
+                <div class="sems buttons" role="group" aria-label="Semester">
+                    <button type="button" class="seg" id="sem1" disabled>Sem 1</button>
+                    <button type="button" class="seg" id="sem2" disabled>Sem 2</button>
+                    <button type="button" class="seg" id="sem3" disabled>Sem 3</button>
+                    <button type="button" class="seg" id="sem4" disabled>Sem 4</button>
+                    <button type="button" class="seg" id="sem5" disabled>Sem 5</button>
+                    <button type="button" class="seg" id="sem6" disabled>Sem 6</button>
+                </div>
+
+                <p id="emptyState" class="empty">Select your batch to unlock the semesters.</p>
+
+                <form id="gradeForm" class="hidden">
+                    <div class="sem-head"><h3 id="semTitle"></h3></div>
+                    <div id="subjectsContainer"></div>
+                    <button type="button" id="calculateGPA" class="btn primary hidden">Calculate GPA</button>
+                </form>
+                <div id="gpaResult" class="result hidden" aria-live="polite"></div>
+            </div>
+
+            <aside class="panel side">
+                <div class="panel-head">
+                    <h2>Your <span class="ul">CGPA</span></h2>
+                    <p>Combine your semester GPAs, weighted by credits. Enter at least two.</p>
+                </div>
+                <button type="button" id="calculateCGPA" class="btn">Calculate CGPA</button>
+                <div id="cgpaInputs" class="hidden">
+                    <div class="sem-grid">
+                        <label class="mini">Semester 1<input type="number" id="gpa1" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                        <label class="mini">Semester 2<input type="number" id="gpa2" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                        <label class="mini">Semester 3<input type="number" id="gpa3" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                        <label class="mini">Semester 4<input type="number" id="gpa4" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                        <label class="mini">Semester 5<input type="number" id="gpa5" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                        <label class="mini">Semester 6<input type="number" id="gpa6" placeholder="0.00" min="0" max="10" step="0.01"></label>
+                    </div>
+                    <button type="button" id="submitCGPA" class="btn primary full">Show CGPA</button>
+                </div>
+                <div id="cgpaResult" class="result hidden" aria-live="polite"></div>
+            </aside>
+        </section>
+
+        <section id="how" class="wrap how">
+            <h2 class="reveal">How it <span class="ul">works</span></h2>
+            <p>Every grade maps to points. Points are weighted by credits, then averaged.</p>
+            <ol class="steps">
+                <li class="reveal">
+                    <h3>Pick your batch</h3>
+                    <p>Juniors use the S to C+ scale. Seniors use the O to C scale. The batch decides which grades you can choose.</p>
+                </li>
+                <li class="reveal">
+                    <h3>Grade each subject</h3>
+                    <p>Select a semester and choose a grade for every subject. Credits are already filled in.</p>
+                </li>
+                <li class="reveal">
+                    <h3>Combine semesters</h3>
+                    <p>Enter your semester GPAs to get a CGPA weighted by each semester's total credits.</p>
+                </li>
+            </ol>
+            <div class="formulas">
+                <div class="formula reveal">
+                    <h3>Semester GPA</h3>
+                    <div class="eq">
+                        <span>GPA =</span>
+                        <span class="frac"><span>Σ (grade points × credits)</span><span>Σ credits</span></span>
+                    </div>
+                    <p>Divided by the semester's total credits: 20, 18, 22, 23, 25 and 27 for Sem 1 to 6. Honors adds 6 credits to Sem 5 and 6.</p>
+                </div>
+                <div class="formula reveal">
+                    <h3>CGPA</h3>
+                    <div class="eq">
+                        <span>CGPA =</span>
+                        <span class="frac"><span>Σ (GPA × semester credits)</span><span>Σ semester credits</span></span>
+                    </div>
+                    <p>Only the semesters you fill in are counted, so you can check your CGPA midway through the course.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#gm-logo" /></svg>GradeMate</a>
+                    <p>A GPA and CGPA calculator for SIT CSE students, with the grade scale for your batch.</p>
+                </div>
+                <nav class="foot-col" aria-label="Explore">
+                    <h3>Explore</h3>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#how">How it works</a>
+                    <a href="#top">Back to top</a>
+                </nav>
+                <nav class="foot-col" aria-label="Project">
+                    <h3>Project</h3>
+                    <a href="https://github.com/abhishekscodes/gpa-calculator" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://grademate-eta.vercel.app/" target="_blank" rel="noopener">Try the new GradeMate</a>
+                </nav>
+            </div>
+            <div class="foot-bottom">
+                <span>Made with 💚 by Abhishek Kumaran A J (CSE - A)</span>
+                <span>Check final numbers against your official grade sheet.</span>
+            </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">GradeMate</div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
