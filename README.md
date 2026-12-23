@@ -9,14 +9,15 @@ Pick your batch, grade your subjects, get your numbers. No sign-up, and nothing 
 
 <br>
 
-[![License](https://img.shields.io/github/license/abhishekscodes/gpa-calculator?style=for-the-badge&labelColor=181b22&color=5b8cff)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/abhishekscodes/gpa-calculator?style=for-the-badge&labelColor=181b22&color=5b8cff)](https://github.com/abhishekscodes/gpa-calculator/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/abhishekscodes/gpa-calculator?style=for-the-badge&labelColor=181b22&color=5b8cff)](https://github.com/abhishekscodes/gpa-calculator/commits)
+[![License](https://img.shields.io/github/license/abhishekscodes/gpa-calculator?labelColor=181b22&color=5b8cff)](LICENSE)&nbsp;
+![Build](https://img.shields.io/badge/build-passing-green?&labelColor=181b22)&nbsp;
+![Last commit](https://img.shields.io/badge/next_update-7th_sem-5b6eff?&labelColor=181b22)&nbsp;
+![Status](https://img.shields.io/badge/currently-online-green?&labelColor=181b22)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Dependencies](https://img.shields.io/badge/dependencies-none-5b8cff?style=flat-square&labelColor=181b22)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?&logo=html5&logoColor=white)&nbsp;
+![CSS3](https://img.shields.io/badge/CSS-1572B6?&logo=css&logoColor=white)&nbsp;
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?&logo=javascript&logoColor=black)
+
 
 <br>
 
