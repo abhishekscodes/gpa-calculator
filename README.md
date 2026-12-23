@@ -109,38 +109,41 @@ git clone https://github.com/abhishekscodes/gpa-calculator.git
 cd gpa-calculator
 ```
 
-Then open `index.html` in your browser, and the calculator works.
+Then open `src/index.html` in your browser, and the calculator works.
 
 To serve it the way a real host would (this is also what makes the tab icons load), use any local static server:
 
 ```bash
 # Python 3
-python -m http.server 8000
+python -m http.server 8000 --directory src
 ```
 
 Then visit `http://localhost:8000`. If you use VS Code, the Live Server extension does the same in one click.
 
 ### Deploying
 
-GradeMate is a static site, so it runs on any host that serves static files. On Vercel or Netlify, import the repository, set the framework preset to **Other**, and leave the build command empty. The site is served straight from the repository root.
+GradeMate is a static site, so it runs on any host that serves static files. On Vercel or Netlify, import the repository, set the framework preset to **Other**, leave the build command empty, and set the root directory (Vercel) or publish directory (Netlify) to `src`.
 
 ## Project structure
 
 ```text
 gpa-calculator/
-├── docs/             # Images used in this README
-├── index.html        # Page markup
-├── style.css         # Design tokens, layout, light and dark themes
-├── script.js         # Calculator logic and UI behaviour
-├── favicon.svg       # Tab icon (plus .ico and .png versions)
-└── site.webmanifest  # Web app manifest
+├── docs/                 # Images used in this README
+├── src/                  # The website itself
+│   ├── index.html        # Page markup
+│   ├── style.css         # Design tokens, layout, light and dark themes
+│   ├── script.js         # Calculator logic and UI behaviour
+│   ├── favicon.svg       # Tab icon (plus .ico and .png versions)
+│   └── site.webmanifest  # Web app manifest
+├── LICENSE
+└── README.md
 ```
 
 No dependencies and no build tooling. The only external request is Google Fonts (Bricolage Grotesque and Instrument Sans).
 
 ## Adapting it to your syllabus
 
-All curriculum data lives in `script.js`. To use GradeMate for another department or regulation, update these three places and keep them in sync:
+All curriculum data lives in `src/script.js`. To use GradeMate for another department or regulation, update these three places and keep them in sync:
 
 1. **Subjects and credits** are the `sem1Subjects` to `sem6Subjects` arrays inside `showSubjects()`.
 
@@ -160,7 +163,7 @@ All curriculum data lives in `script.js`. To use GradeMate for another departmen
 Found a wrong credit value, a syllabus change, or a bug? Contributions are welcome.
 
 1. Fork the repository and create a branch: `git checkout -b fix/sem-3-credits`
-2. Make your change and check it by opening `index.html` in your browser
+2. Make your change and check it by opening `src/index.html` in your browser
 3. Commit and push, then open a pull request describing what changed and why
 
 For syllabus corrections, please mention the semester and the source (for example, the latest curriculum PDF) so it can be verified. You can also [open an issue](https://github.com/abhishekscodes/gpa-calculator/issues).
@@ -171,6 +174,6 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
 ## Author
 
-Made with 💙 by **Abhishek Kumaran A J** · [@abhishekscodes](https://github.com/abhishekscodes)
+Made with 💙 by **Abhishek Kumaran** · [@abhishekscodes](https://github.com/abhishekscodes)
 
 If GradeMate saved you some arithmetic, consider leaving a ⭐ on the repo.
