@@ -30,7 +30,7 @@ Pick your batch, grade your subjects, get your numbers. No sign-up, and nothing 
 <br>
 
 <p align="center">
-  <img alt="GradeMate calculator showing a semester GPA result" src="docs/screenshot-dark.png" width="900">
+  <img alt="GradeMate calculator showing a semester GPA result" src="docs/mockup-4.png" width="900">
 </p>
 
 </div>
