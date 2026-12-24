@@ -3,7 +3,15 @@ let currentSem = null;
 document.getElementById('isHonors').addEventListener('change', function () {
     const batchYear = document.getElementById('batchYear').value;
     if (batchYear && currentSem !== null) {
-        showSubjects(currentSem, batchYear);
+        showSubjects(currentSem, batchYear, true);
+    }
+});
+
+document.getElementById('isAptitude').addEventListener('change', function () {
+    document.getElementById('aptitudeNote').classList.toggle('hidden', !this.checked);
+    const batchYear = document.getElementById('batchYear').value;
+    if (batchYear && currentSem === 6) {
+        showSubjects(currentSem, batchYear, true);
     }
 });
 
@@ -62,9 +70,13 @@ document.getElementById('sem6').addEventListener('click', function () {
     checkBatchAndShowSubjects(6);
 });
 
-function showSubjects(sem, batchYear) {
+function showSubjects(sem, batchYear, keepGrades = false) {
     const subjectsContainer = document.getElementById('subjectsContainer');
+    // When a switch re-renders the same semester, remember the grades already chosen.
+    const kept = {};
+    if (keepGrades) subjectsContainer.querySelectorAll('select').forEach(s => { kept[s.dataset.name] = s.value; });
     subjectsContainer.innerHTML = '';
+    document.getElementById('gpaResult').classList.add('hidden'); // credits may have changed
 
     const sem1Subjects = [
         { name: 'Engineering Graphics', credits: 4 },
@@ -175,6 +187,13 @@ function showSubjects(sem, batchYear) {
         }
     }
 
+    // Comprehensive Engineering Aptitude: Sem 6 only, 3 credits, only if it is on the grade sheet
+    document.getElementById('aptitudeField').classList.toggle('hidden', sem !== 6);
+    if (sem === 6 && document.getElementById('isAptitude').checked) {
+        subjects.push({ name: 'Comprehensive Engineering Aptitude', credits: 3 });
+        totalCredits += 3;
+    }
+
     // Determine which grade options to show based on batch
     let gradeOptions;
     if (batchYear === 'junior') {
@@ -214,10 +233,11 @@ function showSubjects(sem, batchYear) {
         subjectDiv.style.setProperty('--i', index);
         subjectDiv.innerHTML = `
             <label for="subject${index}">${subject.name}<span class="credit">${subject.credits} ${subject.credits === 1 ? 'credit' : 'credits'}</span></label>
-            <select id="subject${index}" data-credits="${subject.credits}" required>
+            <select id="subject${index}" data-credits="${subject.credits}" data-name="${subject.name}" required>
                 ${gradeOptions}
             </select>
         `;
+        if (kept[subject.name]) subjectDiv.querySelector('select').value = kept[subject.name];
         subjectsContainer.appendChild(subjectDiv);
     });
 
@@ -331,7 +351,8 @@ document.getElementById("submitCGPA").addEventListener("click", () => {
     const cgpaResult = document.getElementById("cgpaResult");
 
     const isHonors = document.getElementById('isHonors') && document.getElementById('isHonors').checked;
-    const credits = [20, 18, 22, 23, isHonors ? 31 : 25, isHonors ? 33 : 27];
+    const isAptitude = document.getElementById('isAptitude').checked;
+    const credits = [20, 18, 22, 23, isHonors ? 31 : 25, (isHonors ? 33 : 27) + (isAptitude ? 3 : 0)];
     const gpas = [gpa1, gpa2, gpa3, gpa4, gpa5, gpa6];
 
     let totalPoints = 0;
