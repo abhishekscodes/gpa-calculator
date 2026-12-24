@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="F-4Efd2WuWmIKnOuU0QXW1RgxKBhMGZxRrz4N-F2Qg4" />
     <meta name="description" content="GradeMate calculates semester GPA and CGPA for SIT CSE students, with grade scales for every batch.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GradeMate">
+    <meta property="og:title" content="GradeMate – GPA &amp; CGPA Calculator for SIT CSE">
+    <meta property="og:description" content="Work out your semester GPA and CGPA in seconds. Built for SIT CSE students, with the right grade scale for your batch.">
+    <meta property="og:url" content="https://grademate-cse.vercel.app/">
+    <meta property="og:image" content="https://grademate-cse.vercel.app/shareweb.png">
+    <meta property="og:image:alt" content="GradeMate GPA and CGPA calculator preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GradeMate – GPA &amp; CGPA Calculator for SIT CSE">
+    <meta name="twitter:description" content="Work out your semester GPA and CGPA in seconds. Built for SIT CSE students.">
+    <meta name="twitter:image" content="https://grademate-cse.vercel.app/shareweb.png">
     <title>GradeMate – GPA &amp; CGPA Calculator for SIT CSE</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -107,6 +118,14 @@
                     <button type="button" class="seg" id="sem6" disabled>Sem 6</button>
                 </div>
 
+                <div id="aptitudeField" class="field aptitude hidden">
+                    <span class="label">Comprehensive Engineering Aptitude</span>
+                    <label class="switch-row" for="isAptitude">
+                        <span>Adds 3 credits to Sem 6. Turn on only if it appears on your grade sheet.</span>
+                        <span class="switch"><input type="checkbox" id="isAptitude"><span class="slider"></span></span>
+                    </label>
+                </div>
+
                 <p id="emptyState" class="empty">Select your batch to unlock the semesters.</p>
 
                 <form id="gradeForm" class="hidden">
@@ -120,7 +139,7 @@
             <aside class="panel side">
                 <div class="panel-head">
                     <h2>Your <span class="ul">CGPA</span></h2>
-                    <p>Combine your semester GPAs, weighted by credits. Enter at least two.</p>
+                    <p>Combine your semester GPAs, weighted by credits. Enter at least two.The Honors switch and the Sem 6 aptitude option apply here too.</p>
                 </div>
                 <button type="button" id="calculateCGPA" class="btn">Calculate CGPA</button>
                 <div id="cgpaInputs" class="hidden">
@@ -132,6 +151,7 @@
                         <label class="mini">Semester 5<input type="number" id="gpa5" placeholder="0.00" min="0" max="10" step="0.01"></label>
                         <label class="mini">Semester 6<input type="number" id="gpa6" placeholder="0.00" min="0" max="10" step="0.01"></label>
                     </div>
+                    <p id="aptitudeNote" class="note hidden">Sem 6 is counted with Comprehensive Engineering Aptitude (+3 credits). To change this, open Sem 6 in the calculator.</p>
                     <button type="button" id="submitCGPA" class="btn primary full">Show CGPA</button>
                 </div>
                 <div id="cgpaResult" class="result hidden" aria-live="polite"></div>
@@ -162,7 +182,7 @@
                         <span>GPA =</span>
                         <span class="frac"><span>Σ (grade points × credits)</span><span>Σ credits</span></span>
                     </div>
-                    <p>Divided by the semester's total credits: 20, 18, 22, 23, 25 and 27 for Sem 1 to 6. Honors adds 6 credits to Sem 5 and 6.</p>
+                    <p>Divided by the semester's total credits: 20, 18, 22, 23, 25 and 27 for Sem 1 to 6. Honors adds 6 credits to Sem 5 and 6, and Comprehensive Engineering Aptitude adds 3 credits to Sem 6 when it is on your grade sheet.</p>
                 </div>
                 <div class="formula reveal">
                     <h3>CGPA</h3>
@@ -196,7 +216,7 @@
                 </nav>
             </div>
             <div class="foot-bottom">
-                <span>Made with 💚 by Abhishek Kumaran (CSE - A)</span>
+                <span>Made with 💙 by Abhishek Kumaran (CSE - A)</span>
                 <span>Check final numbers against your official grade sheet.</span>
             </div>
         </div>
